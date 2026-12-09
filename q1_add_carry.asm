@@ -2,12 +2,17 @@
 ; Student ID: 2025002930
 ; Section/Group: S5
 ; Question: Q1 - 8-Bit Addition with Carry
-        LDA 2500H       ; Load first 8-bit number
-        MOV B, A        ; Save first number
-        LDA 2501H       ; Load second 8-bit number
-        ADD B           ; Add the two numbers
-        STA 2502H       ; Store 8-bit sum
-        MVI A, 00H      ; Clear accumulator without changing flags
-        ACI 00H         ; A = 01H if carry is set, otherwise 00H
-        STA 2503H       ; Store carry
-        HLT
+; Read two 8-bit unsigned numbers from 2500H and 2501H.
+; Store the 8-bit sum at 2502H and carry (00H/01H) at 2503H.
+
+        MVI A, 00H
+        STA 2503H
+        LDA 2500H
+        MOV B, A
+        LDA 2501H
+        ADD B
+        STA 2502H
+        JNC DONE
+        MVI A, 01H
+        STA 2503H
+DONE:   HLT
